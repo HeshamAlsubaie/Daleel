@@ -10,9 +10,32 @@ Daleel is a Windows forensics tool. It collects the traces Windows keeps about w
 
 > **Beta:** Daleel has not been fully tested on real Windows computers or real cases yet. Try it on a test computer first, and confirm important findings with a second tool.
 
-![The Leads page](docs/images/leads.png)
+## See it in action
+<p align="center"><a href="docs/images/leads.png"><img src="docs/images/leads.png" alt="Daleel, Leads" width="900"></a><br><b>Leads:</b> what Daleel found suspicious, why, and what to check next</p>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/images/collect.png"><img src="docs/images/collect.png" alt="Daleel, Collect"></a><br><b>Collect</b><br>Choose a source and a playbook, check that everything is ready, and run</td>
+    <td width="50%" valign="top"><a href="docs/images/results.png"><img src="docs/images/results.png" alt="Daleel, Results"></a><br><b>Results</b><br>Read and search every artifact, grouped by the question it answers</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/images/timeline.png"><img src="docs/images/timeline.png" alt="Daleel, Timeline"></a><br><b>Timeline</b><br>See all events in order, and zoom in on busy periods</td>
+    <td width="50%" valign="top"><a href="docs/images/detection.png"><img src="docs/images/detection.png" alt="Daleel, Detection"></a><br><b>Detection</b><br>Check event logs with Sigma rules and files with YARA rules</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/images/indicators.png"><img src="docs/images/indicators.png" alt="Daleel, Indicators"></a><br><b>Indicators</b><br>Look for known bad hashes, addresses, domains and file names</td>
+    <td width="50%" valign="top"><a href="docs/images/machines.png"><img src="docs/images/machines.png" alt="Daleel, Machines"></a><br><b>Machines</b><br>Search several computers at once as one case</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="docs/images/report.png"><img src="docs/images/report.png" alt="Daleel, Report"></a><br><b>Report</b><br>Turn your findings into an HTML report</td>
+    <td width="50%" valign="top"><a href="docs/images/usb-kit.png"><img src="docs/images/usb-kit.png" alt="Daleel, USB kit"></a><br><b>USB kit</b><br>Take Daleel with you, with a check of its own files at the start</td>
+  </tr>
+</table>
+
+Select a picture to see it in full size. All pictures show sample data.
 
 ## Contents
+- [See it in action](#see-it-in-action)
 - [Your first collection](#your-first-collection)
 - [Which playbook should I choose?](#which-playbook-should-i-choose)
 - [What each page does](#what-each-page-does)
@@ -34,8 +57,6 @@ Try this on your own computer or a test computer. **Quick triage** is the shorte
 4. **Look.** Select **Open results** when it finishes. Choose an artifact on the left, and select a row to see all of its details.
 5. **Check the leads.** Open **Leads** to see what Daleel found suspicious and why. Accept or dismiss each one.
 6. **Report.** Open **Report**, fill in the details and select **Create report**.
-
-![The Collect page](docs/images/collect.png)
 
 Results are saved in a `Daleel_Output` folder beside the program. In a real case, save them to an external drive instead, because writing to the examined disk can overwrite deleted data.
 
