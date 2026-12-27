@@ -8,7 +8,7 @@ Daleel is a Windows forensics tool. It collects the traces Windows keeps about w
 - Runs offline on Windows 10 and 11, with nothing to install
 - Saves everything as CSV files, with one combined timeline in UTC
 
-> **Beta:** Daleel has not been fully tested on real Windows computers or real cases yet. Try it on a test computer first, and confirm important findings with a second tool.
+> **Beta:** Daleel is new. The authors have tested it on Windows, but not on every version or kind of evidence. Confirm important findings with a second tool. Your feedback is welcome: [open an issue](https://github.com/HeshamAlsubaie/Daleel/issues) and tell us what worked and what did not.
 
 ## See it in action
 <p align="center"><a href="docs/images/leads.png"><img src="docs/images/leads.png" alt="Daleel, Leads" width="900"></a><br><b>Leads:</b> what Daleel found suspicious, why, and what to check next</p>
