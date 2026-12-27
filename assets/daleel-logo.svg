@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" role="img" aria-label="Daleel, Windows Artifacts Collector and Viewer">
+<rect width="760" height="240" rx="20" fill="#0E1A24"/>
+<path transform="translate(36 10)" fill="#C9A45C" d="M6 72L58 40L110 28L152 44L184 78C192 94 190 112 178 130C177 110 168 101 148 97L160 83L94 68Z M104 80L146 89L122 101Z M10 88L82 78L108 108L97 146L137 108L116 192L92 168L52 164L80 146L30 130L68 118Z"/>
+<g transform="translate(274 56)" fill="#F2EEE6" fill-rule="evenodd"><path transform="translate(0 0)" d="M0 0H40L62 22V68L40 90H0Z M16 15V75H33L46 62V28L33 15Z"/><path transform="translate(78 0)" d="M0 90L25 0H45L70 90H53L48 71H22L17 90Z M26 56H44L35 22Z"/><path transform="translate(164 0)" d="M0 0H16V75H50V90H0Z"/><path transform="translate(230 0)" d="M0 0H52V15H16V37H46V52H16V75H52V90H0Z"/><path transform="translate(298 0)" d="M0 0H52V15H16V37H46V52H16V75H52V90H0Z"/><path transform="translate(366 0)" d="M0 0H16V75H50V90H0Z"/></g>
+<text x="274" y="188" font-family="'Segoe UI', Arial, Helvetica, sans-serif" font-size="22" fill="#9FB0BC" textLength="416" lengthAdjust="spacing">Windows Artifacts Collector &amp; Viewer</text>
+</svg>

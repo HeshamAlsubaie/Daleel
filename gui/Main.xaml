@@ -1,0 +1,406 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Daleel" Width="1280" Height="820" MinWidth="960" MinHeight="600" WindowStartupLocation="CenterScreen"
+        Background="#05080D" Foreground="#DBE6F3" FontFamily="Segoe UI, Tahoma" FontSize="14" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Side" Color="#080D15"/>
+    <SolidColorBrush x:Key="Panel" Color="#0C131D"/>
+    <SolidColorBrush x:Key="Raise" Color="#121C2A"/>
+    <SolidColorBrush x:Key="Line" Color="#1C2A3D"/>
+    <SolidColorBrush x:Key="Text" Color="#DBE6F3"/>
+    <SolidColorBrush x:Key="Dim" Color="#8599B1"/>
+    <SolidColorBrush x:Key="Blue" Color="#3B8EFF"/>
+    <SolidColorBrush x:Key="Blue2" Color="#123765"/>
+    <SolidColorBrush x:Key="Red" Color="#FF5D5D"/>
+    <SolidColorBrush x:Key="Amber" Color="#F0B040"/>
+    <SolidColorBrush x:Key="Green" Color="#3FC98A"/>
+    <SolidColorBrush x:Key="Input" Color="#070C13"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#080D15"/>
+
+    <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>
+    <Style x:Key="H1" TargetType="TextBlock"><Setter Property="FontSize" Value="21"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,14"/></Style>
+    <Style x:Key="H2" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,10"/></Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="{StaticResource Panel}"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="5"/><Setter Property="Padding" Value="14"/><Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource Raise}"/><Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="Padding" Value="12,6"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Blue}"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="White"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Background" Value="#1769DC"/><Setter Property="BorderBrush" Value="#1769DC"/><Setter Property="Foreground" Value="White"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+
+    <Style x:Key="Pick" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="Padding" Value="12,6"/><Setter Property="Margin" Value="0,0,8,8"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="b" Background="{StaticResource Raise}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="4" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Blue}"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Blue}"/><Setter TargetName="b" Property="Background" Value="{StaticResource Blue2}"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="White"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{StaticResource Dim}"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="b" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="14,10"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{StaticResource Text}"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="White"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter Property="Foreground" Value="White"/><Setter TargetName="b" Property="Background" Value="{StaticResource Blue2}"/><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Blue}"/></Trigger>
+        </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="BarBtn" TargetType="Button">
+      <Setter Property="Focusable" Value="False"/><Setter Property="Margin" Value="0"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Background="Transparent" Padding="0,0,1,0"><Rectangle x:Name="r" VerticalAlignment="Bottom" Height="{TemplateBinding Tag}" Fill="{StaticResource Blue}"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Blue2}"/><Setter TargetName="r" Property="Fill" Value="White"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="CheckBox"><Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Margin" Value="0,2,16,2"/></Style>
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="{StaticResource Input}"/><Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="CaretBrush" Value="White"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="Padding" Value="6,5"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+    </Style>
+
+    <ControlTemplate x:Key="ComboToggle" TargetType="ToggleButton">
+      <Border x:Name="b" Background="{StaticResource Input}" BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="3">
+        <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0" Data="M0,0 L4,4 8,0" Stroke="{StaticResource Dim}" StrokeThickness="1.5"/></Border>
+      <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Blue}"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style TargetType="ComboBox">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="MinHeight" Value="32"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid>
+        <ToggleButton Template="{StaticResource ComboToggle}" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+        <ContentPresenter IsHitTestVisible="False" Margin="9,4,26,4" VerticalAlignment="Center" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+        <Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False">
+          <Border Background="{StaticResource Raise}" BorderBrush="{StaticResource Blue}" BorderThickness="1" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="320"><ScrollViewer><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border></Popup>
+      </Grid></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+      <Setter Property="Foreground" Value="{StaticResource Text}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Border x:Name="b" Background="Transparent" Padding="9,6"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Blue2}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="Thumb" TargetType="Thumb"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb"><Border Background="#2A3D57" CornerRadius="4" Margin="2"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="Page" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="12"/><Setter Property="MinWidth" Value="0"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Grid Background="{StaticResource Side}"><Track x:Name="PART_Track" IsDirectionReversed="True">
+        <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Page}" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+        <Track.Thumb><Thumb Style="{StaticResource Thumb}"/></Track.Thumb>
+        <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Page}" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton></Track></Grid></ControlTemplate></Setter.Value></Setter>
+      <Style.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="12"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar"><Grid Background="{StaticResource Side}"><Track x:Name="PART_Track">
+          <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource Page}" Command="ScrollBar.PageLeftCommand"/></Track.DecreaseRepeatButton>
+          <Track.Thumb><Thumb Style="{StaticResource Thumb}"/></Track.Thumb>
+          <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource Page}" Command="ScrollBar.PageRightCommand"/></Track.IncreaseRepeatButton></Track></Grid></ControlTemplate></Setter.Value></Setter></Trigger></Style.Triggers>
+    </Style>
+
+    <Style TargetType="ListBox"><Setter Property="Background" Value="{StaticResource Input}"/><Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/></Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="Padding" Value="9,5"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="b" Background="Transparent" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Raise}"/></Trigger>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="b" Property="Background" Value="{StaticResource Blue2}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="DataGridColumnHeader">
+      <Setter Property="Background" Value="{StaticResource Raise}"/><Setter Property="Foreground" Value="{StaticResource Dim}"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Padding" Value="8,7"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/><Setter Property="BorderThickness" Value="0,0,1,1"/>
+    </Style>
+    <Style TargetType="DataGridCell">
+      <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="8,4"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell"><Border ClipToBounds="True" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter VerticalAlignment="Center"/></Border></ControlTemplate></Setter.Value></Setter>
+      <Style.Triggers><Trigger Property="IsSelected" Value="True"><Setter Property="Background" Value="{StaticResource Blue2}"/><Setter Property="Foreground" Value="White"/></Trigger></Style.Triggers>
+    </Style>
+    <Style TargetType="DataGrid">
+      <Setter Property="Background" Value="{StaticResource Input}"/><Setter Property="Foreground" Value="{StaticResource Text}"/><Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="RowBackground" Value="{StaticResource Input}"/><Setter Property="AlternatingRowBackground" Value="{StaticResource Panel}"/>
+      <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource Line}"/><Setter Property="GridLinesVisibility" Value="Horizontal"/>
+    </Style>
+    <Style TargetType="ProgressBar"><Setter Property="Height" Value="6"/><Setter Property="Background" Value="{StaticResource Raise}"/><Setter Property="Foreground" Value="{StaticResource Blue}"/><Setter Property="BorderThickness" Value="0"/></Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border Background="{StaticResource Side}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="14,16"><Image x:Name="Logo" RenderOptions.BitmapScalingMode="HighQuality" Width="34" Height="34"/><TextBlock Text="Daleel" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" Margin="10,0,0,0"/></StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="14"><TextBlock x:Name="AdminText" FontSize="12"/><TextBlock x:Name="VersionText" FontSize="12" Foreground="{StaticResource Dim}" Margin="0,4,0,0"/><TextBlock x:Name="AuthorText" FontSize="12" Foreground="{StaticResource Dim}" Margin="0,8,0,0" TextWrapping="Wrap">By Hesham Alsubaie<LineBreak/>and Abdulaziz Alrowaydan</TextBlock></StackPanel>
+        <StackPanel>
+          <RadioButton x:Name="NavCollect" Style="{StaticResource Nav}" GroupName="nav" Content="Collect" IsChecked="True"/>
+          <RadioButton x:Name="NavMachines" Style="{StaticResource Nav}" GroupName="nav" Content="Machines"/>
+          <RadioButton x:Name="NavResults" Style="{StaticResource Nav}" GroupName="nav" Content="Results"/>
+          <RadioButton x:Name="NavTimeline" Style="{StaticResource Nav}" GroupName="nav" Content="Timeline"/>
+          <RadioButton x:Name="NavLeads" Style="{StaticResource Nav}" GroupName="nav" Content="Leads"/>
+          <RadioButton x:Name="NavDetection" Style="{StaticResource Nav}" GroupName="nav" Content="Detection"/>
+          <RadioButton x:Name="NavIndicators" Style="{StaticResource Nav}" GroupName="nav" Content="Indicators"/>
+          <RadioButton x:Name="NavCompare" Style="{StaticResource Nav}" GroupName="nav" Content="Compare"/>
+          <RadioButton x:Name="NavBookmarks" Style="{StaticResource Nav}" GroupName="nav" Content="Bookmarks"/>
+          <RadioButton x:Name="NavReport" Style="{StaticResource Nav}" GroupName="nav" Content="Report"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <ScrollViewer x:Name="PageCollect" Grid.Column="1" VerticalScrollBarVisibility="Auto" Focusable="False">
+      <StackPanel Margin="20">
+        <TextBlock Text="Collect" Style="{StaticResource H1}"/>
+        <Border x:Name="KitCard" Style="{StaticResource Card}" Visibility="Collapsed"><TextBlock x:Name="KitText"/></Border>
+        <StackPanel x:Name="SetupPanel">
+        <Border Style="{StaticResource Card}"><StackPanel>
+          <TextBlock Text="1. Source" Style="{StaticResource H2}"/>
+          <WrapPanel>
+            <RadioButton x:Name="ModeLive" Style="{StaticResource Pick}" GroupName="mode" Content="This machine" IsChecked="True"/>
+            <RadioButton x:Name="ModeImage" Style="{StaticResource Pick}" GroupName="mode" Content="Image or triage folder"/>
+            <RadioButton x:Name="ModeFile" Style="{StaticResource Pick}" GroupName="mode" Content="Exported files"/>
+          </WrapPanel>
+          <DockPanel x:Name="PathRow" Margin="0,2,0,0">
+            <Button x:Name="BrowseFolder" DockPanel.Dock="Right" Content="Folder or drive..." Margin="8,0,0,0"/>
+            <Button x:Name="BrowseFile" DockPanel.Dock="Right" Content="File..." Margin="8,0,0,0"/>
+            <TextBox x:Name="PathBox" AutomationProperties.Name="Evidence path"/>
+          </DockPanel>
+          <TextBlock x:Name="ModeHint" Foreground="{StaticResource Dim}" Margin="0,8,0,0"/>
+        </StackPanel></Border>
+
+        <Border x:Name="BookCard" Style="{StaticResource Card}"><StackPanel>
+          <TextBlock Text="2. Playbook" Style="{StaticResource H2}"/>
+          <WrapPanel x:Name="Books"/>
+          <Button x:Name="ModulesToggle" HorizontalAlignment="Left" Margin="0,4,0,0"/>
+          <WrapPanel x:Name="ModulePanel" Visibility="Collapsed" Margin="0,12,0,0"/>
+        </StackPanel></Border>
+
+        <Border Style="{StaticResource Card}"><StackPanel>
+          <TextBlock Text="3. Options" Style="{StaticResource H2}"/>
+          <DockPanel Margin="0,0,0,10">
+            <TextBlock Text="Save to" VerticalAlignment="Center" Width="70"/>
+            <Button x:Name="BrowseOut" DockPanel.Dock="Right" Content="Folder..." Margin="8,0,0,0"/>
+            <TextBox x:Name="OutBox" AutomationProperties.Name="Output folder"/>
+          </DockPanel>
+          <WrapPanel>
+            <StackPanel x:Name="DaysRow" Orientation="Horizontal" Margin="0,0,20,0"><TextBlock Text="Event logs" VerticalAlignment="Center" Margin="0,0,8,0"/><ComboBox x:Name="DaysBox" Width="190" AutomationProperties.Name="Event log period"/></StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,20,0"><TextBlock Text="Events per log" VerticalAlignment="Center" Margin="0,0,8,0"/><ComboBox x:Name="MaxBox" Width="110" AutomationProperties.Name="Events per log"/></StackPanel>
+            <CheckBox x:Name="HashBox" Content="Hash programs (SHA-256)" IsChecked="True" VerticalAlignment="Center"/>
+            <CheckBox x:Name="AllEventsBox" Content="Read every event, not only key IDs" VerticalAlignment="Center"/>
+          </WrapPanel>
+          <CheckBox x:Name="RawBox" Content="Also keep copies of the original files (registry hives, event logs, Prefetch, $MFT and others)" Margin="0,10,0,0"/>
+          <CheckBox x:Name="VerifyBox" Content="Check the image hash first (reads the whole image, slow)" Margin="0,10,0,0" Visibility="Collapsed"/>
+        </StackPanel></Border>
+        </StackPanel>
+
+        <Border Style="{StaticResource Card}"><StackPanel>
+          <TextBlock Text="Ready check" Style="{StaticResource H2}"/>
+          <StackPanel x:Name="Checks"/>
+          <Button x:Name="CleanBtn" Content="Clean leftovers" HorizontalAlignment="Left" Margin="0,6,0,0" Visibility="Collapsed"/>
+          <TextBlock Text="Commands that will run" Style="{StaticResource H2}" Margin="0,14,0,8"/>
+          <TextBox x:Name="CommandBox" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="13" Foreground="#A9CFFF" MaxHeight="150" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Commands that will run"/>
+          <WrapPanel Margin="0,12,0,0">
+            <Button x:Name="RunBtn" Style="{StaticResource Primary}" Content="Run collection"/>
+            <Button x:Name="StopStageBtn" Content="Stop after this stage" IsEnabled="False"/>
+            <Button x:Name="StopNowBtn" Content="Stop now" IsEnabled="False"/>
+            <Button x:Name="CopyBtn" Content="Copy commands"/>
+            <Button x:Name="KitBtn" Content="Make USB kit..." ToolTip="Copies Daleel, your rules and these choices to a USB drive"/>
+          </WrapPanel>
+        </StackPanel></Border>
+
+        <Border x:Name="ProgressCard" Style="{StaticResource Card}" Visibility="Collapsed"><StackPanel>
+          <DockPanel Margin="0,0,0,10"><Button x:Name="OpenResults" DockPanel.Dock="Right" Style="{StaticResource Primary}" Content="Open results" Margin="8,0,0,0" Visibility="Collapsed"/><TextBlock x:Name="StatusText" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel>
+          <ProgressBar x:Name="Bar"/>
+          <ListBox x:Name="LogList" Height="260" Margin="0,12,0,0" FontFamily="Consolas" FontSize="13" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Progress log"/>
+        </StackPanel></Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <Grid x:Name="PageCase" Grid.Column="1" Margin="20" Visibility="Collapsed">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="2*" MinHeight="160"/><RowDefinition Height="8"/><RowDefinition Height="*" MinHeight="90"/></Grid.RowDefinitions>
+      <TextBlock x:Name="CaseTitle" Text="Results" Style="{StaticResource H1}"/>
+      <DockPanel x:Name="RunRow" Grid.Row="1" Margin="0,0,0,12">
+        <Button x:Name="ExploreBtn" DockPanel.Dock="Right" Content="Show in Explorer" Margin="8,0,0,0"/>
+        <Button x:Name="OpenFolderBtn" DockPanel.Dock="Right" Content="Open other folder..." Margin="8,0,0,0"/>
+        <ComboBox x:Name="RunBox" AutomationProperties.Name="Collection"/>
+      </DockPanel>
+
+      <DockPanel x:Name="PageMachines" Grid.Row="2" Visibility="Collapsed">
+        <DockPanel DockPanel.Dock="Top">
+          <ComboBox x:Name="MachineView" Width="200" Margin="0,0,8,8" VerticalAlignment="Top" AutomationProperties.Name="View"/>
+          <Button x:Name="MachineSaveBtn" DockPanel.Dock="Right" Content="Save as CSV" Margin="8,0,0,8" VerticalAlignment="Top" IsEnabled="False"/>
+          <Button x:Name="MachineStopBtn" DockPanel.Dock="Right" Content="Stop" Margin="8,0,0,8" VerticalAlignment="Top" Visibility="Collapsed"/>
+          <Grid>
+            <WrapPanel x:Name="MachineManage">
+              <Button x:Name="MachineAddBtn" Content="Add folder..." Margin="0,0,8,8"/>
+              <Button x:Name="MachineAddAllBtn" Content="Add all from the output folder" Margin="0,0,8,8"/>
+              <Button x:Name="MachineOpenBtn" Content="Open collection" Margin="0,0,8,8" IsEnabled="False"/>
+              <Button x:Name="MachineRemoveBtn" Content="Remove from case" Margin="0,0,8,8" IsEnabled="False" ToolTip="Takes the collection off this list. Its files are not deleted."/>
+              <Button x:Name="MachineCaseBtn" Content="Open case..." Margin="0,0,8,8"/>
+            </WrapPanel>
+            <WrapPanel x:Name="MachineAsk" Visibility="Collapsed">
+              <StackPanel x:Name="MachineQueryPart" Orientation="Horizontal"><TextBlock Text="Text" VerticalAlignment="Center" Margin="0,0,8,8"/><TextBox x:Name="MachineQuery" Width="240" Margin="0,0,8,8" AutomationProperties.Name="Text to find"/></StackPanel>
+              <StackPanel x:Name="MachinePeriod" Orientation="Horizontal">
+                <TextBlock Text="From" VerticalAlignment="Center" Margin="0,0,8,8"/><TextBox x:Name="MachineFrom" Width="165" Margin="0,0,8,8" AutomationProperties.Name="From, UTC"/>
+                <TextBlock Text="To" VerticalAlignment="Center" Margin="0,0,8,8"/><TextBox x:Name="MachineTo" Width="165" Margin="0,0,8,8" AutomationProperties.Name="To, UTC"/>
+              </StackPanel>
+              <ComboBox x:Name="MachineSpread" Width="220" Margin="0,0,8,8" AutomationProperties.Name="How many computers"/>
+              <Button x:Name="MachineGoBtn" Style="{StaticResource Primary}" Content="Show" Margin="0,0,8,8"/>
+            </WrapPanel>
+          </Grid>
+        </DockPanel>
+        <TextBlock x:Name="MachineCount" DockPanel.Dock="Top" Foreground="{StaticResource Dim}" Margin="0,0,0,8" MaxHeight="150"/>
+        <Grid>
+          <DataGrid x:Name="MachineGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" SelectionMode="Extended" HeadersVisibility="Column" EnableRowVirtualization="True" EnableColumnVirtualization="True" ClipboardCopyMode="IncludeHeader" MaxColumnWidth="520" AutomationProperties.Name="Machines"/>
+          <ScrollViewer x:Name="CaseReportPane" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Focusable="False">
+            <Border Style="{StaticResource Card}"><StackPanel>
+              <UniformGrid Columns="2"><StackPanel Margin="0,0,12,12"><TextBlock Text="Report title" Margin="0,0,0,4"/><TextBox x:Name="CaseReportTitle" AutomationProperties.Name="Report title"/></StackPanel><StackPanel Margin="0,0,12,12"><TextBlock Text="Case number" Margin="0,0,0,4"/><TextBox x:Name="CaseReportCaseNumber" AutomationProperties.Name="Case number"/></StackPanel><StackPanel Margin="0,0,12,12"><TextBlock Text="Examiner" Margin="0,0,0,4"/><TextBox x:Name="CaseReportExaminer" AutomationProperties.Name="Examiner"/></StackPanel><StackPanel Margin="0,0,12,12"><TextBlock Text="Organisation" Margin="0,0,0,4"/><TextBox x:Name="CaseReportOrganisation" AutomationProperties.Name="Organisation"/></StackPanel></UniformGrid>
+              <TextBlock Text="Summary and conclusions" Margin="0,0,0,4"/>
+              <TextBox x:Name="CaseReportSummary" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="170" MaxHeight="320" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Summary and conclusions"/>
+              <WrapPanel Margin="0,14,0,0"><Button x:Name="CaseReportBtn" Style="{StaticResource Primary}" Content="Create case report"/><Button x:Name="OpenCaseReportBtn" Content="Open case report" Visibility="Collapsed"/></WrapPanel>
+              <TextBlock x:Name="CaseStatus" Margin="0,12,0,0"/>
+            </StackPanel></Border>
+          </ScrollViewer>
+        </Grid>
+      </DockPanel>
+
+      <Grid x:Name="PageResults" Grid.Row="2">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <ListBox x:Name="FileList" AutomationProperties.Name="Artifacts"/>
+        <DockPanel Grid.Column="2">
+          <DockPanel DockPanel.Dock="Top">
+            <ComboBox x:Name="SavedBox" DockPanel.Dock="Right" Width="230" Margin="8,0,0,0" AutomationProperties.Name="Saved searches"/>
+            <Button x:Name="ClearBtn" DockPanel.Dock="Right" Content="Clear" Margin="8,0,0,0"/>
+            <Button x:Name="SearchAllBtn" DockPanel.Dock="Right" Content="Search all artifacts" Margin="8,0,0,0"/>
+            <Button x:Name="SearchBtn" DockPanel.Dock="Right" Content="Search" Margin="8,0,0,0"/>
+            <TextBox x:Name="SearchBox" MinWidth="120" AutomationProperties.Name="Search text"/>
+          </DockPanel>
+          <TextBlock x:Name="CountText" DockPanel.Dock="Top" Foreground="{StaticResource Dim}" Margin="0,8"/>
+          <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" SelectionMode="Extended" HeadersVisibility="Column" EnableRowVirtualization="True" EnableColumnVirtualization="True" ClipboardCopyMode="IncludeHeader" MaxColumnWidth="520" AutomationProperties.Name="Rows"/>
+        </DockPanel>
+      </Grid>
+
+      <DockPanel x:Name="PageTimeline" Grid.Row="2">
+        <WrapPanel DockPanel.Dock="Top">
+          <TextBox x:Name="FromBox" Width="165" Margin="0,0,6,8" FontFamily="Consolas" AutomationProperties.Name="From, UTC"/>
+          <TextBlock Text="to" VerticalAlignment="Center" Margin="0,0,6,8"/>
+          <TextBox x:Name="ToBox" Width="165" Margin="0,0,8,8" FontFamily="Consolas" AutomationProperties.Name="To, UTC"/>
+          <ComboBox x:Name="PresetBox" Width="190" Margin="0,0,8,8" AutomationProperties.Name="Period"/>
+          <ComboBox x:Name="SourceBox" Width="230" Margin="0,0,8,8" AutomationProperties.Name="Source"/>
+          <TextBlock Text="Search" VerticalAlignment="Center" Margin="0,0,6,8"/>
+          <TextBox x:Name="TimelineSearch" Width="190" Margin="0,0,8,8" AutomationProperties.Name="Search timeline"/>
+          <Button x:Name="ApplyBtn" Content="Apply" Margin="0,0,8,8"/>
+          <Button x:Name="ZoomOutBtn" Content="Zoom out" Margin="0,0,8,8"/>
+        </WrapPanel>
+        <Border x:Name="BarsBorder" DockPanel.Dock="Top" Background="{StaticResource Input}" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="6,6,6,0"><UniformGrid x:Name="Bars" Rows="1" Height="84"/></Border>
+        <DockPanel x:Name="AxisPanel" DockPanel.Dock="Top" LastChildFill="False" Margin="0,3,0,0"><TextBlock x:Name="AxisFrom" FontSize="12" Foreground="{StaticResource Dim}"/><TextBlock x:Name="AxisTo" DockPanel.Dock="Right" FontSize="12" Foreground="{StaticResource Dim}"/></DockPanel>
+        <TextBlock x:Name="TimelineCount" DockPanel.Dock="Top" Foreground="{StaticResource Dim}" Margin="0,4,0,8"/>
+        <DataGrid x:Name="TimelineGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" SelectionMode="Extended" HeadersVisibility="Column" EnableRowVirtualization="True" EnableColumnVirtualization="True" ClipboardCopyMode="IncludeHeader" MaxColumnWidth="520" AutomationProperties.Name="Timeline events"/>
+      </DockPanel>
+
+      <DockPanel x:Name="PageBookmarks" Grid.Row="2">
+        <TextBlock x:Name="BookmarkCount" DockPanel.Dock="Top" Foreground="{StaticResource Dim}" Margin="0,0,0,8"/>
+        <DataGrid x:Name="BookmarkGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" SelectionMode="Extended" HeadersVisibility="Column" EnableRowVirtualization="True" EnableColumnVirtualization="True" ClipboardCopyMode="IncludeHeader" MaxColumnWidth="520" AutomationProperties.Name="Bookmarks"/>
+      </DockPanel>
+
+      <DockPanel x:Name="PageLeads" Grid.Row="2">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8"><Button x:Name="CoverageBtn" DockPanel.Dock="Right" Content="Rules checked" Margin="8,0,0,0"/><TextBlock x:Name="LeadCount" Foreground="{StaticResource Dim}" VerticalAlignment="Center"/></DockPanel>
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <ListBox x:Name="LeadList" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Leads"/>
+          <TextBox x:Name="CoverageBox" Grid.Column="2" IsReadOnly="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Rules checked"/>
+          <DockPanel x:Name="LeadPanel" Grid.Column="2">
+            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+              <TextBlock x:Name="LeadName" FontSize="16" FontWeight="SemiBold"/>
+              <TextBlock x:Name="LeadWhy" Margin="0,4,0,0"/>
+              <TextBlock x:Name="LeadAttack" Margin="0,4,0,0"/>
+              <TextBlock x:Name="LeadNext" Margin="0,4,0,8" Foreground="{StaticResource Dim}"/>
+              <DockPanel><Button x:Name="AcceptBtn" Content="Accept"/><Button x:Name="DismissBtn" Content="Dismiss"/><TextBlock Text="Reason" VerticalAlignment="Center" Margin="4,0,8,0"/><TextBox x:Name="ReasonBox" AutomationProperties.Name="Reason for the decision"/></DockPanel>
+              <TextBlock x:Name="LeadState" FontSize="12" Margin="0,6,0,0" Foreground="{StaticResource Dim}"/>
+            </StackPanel>
+            <DataGrid x:Name="LeadGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" SelectionMode="Extended" HeadersVisibility="Column" EnableRowVirtualization="True" EnableColumnVirtualization="True" ClipboardCopyMode="IncludeHeader" MaxColumnWidth="520" AutomationProperties.Name="Rows behind this lead"/>
+          </DockPanel>
+        </Grid>
+      </DockPanel>
+
+      <DockPanel x:Name="PageDetection" Grid.Row="2">
+        <Grid DockPanel.Dock="Top">
+          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Top" Text="Sigma rules, for event logs" FontWeight="SemiBold"/>
+            <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0"><Button x:Name="SigmaRunBtn" Style="{StaticResource Primary}" Content="Check event logs"/><Button x:Name="SigmaRulesBtn" Content="Rules folder..."/><Button x:Name="SigmaLogsBtn" Content="Log folder..."/></WrapPanel>
+            <StackPanel><TextBlock x:Name="SigmaRulesText" Margin="0,4,0,0" Foreground="{StaticResource Dim}"/><TextBlock x:Name="SigmaFromText" Margin="0,4,0,0" Foreground="{StaticResource Dim}"/></StackPanel>
+          </DockPanel>
+          <DockPanel Grid.Column="2">
+            <TextBlock DockPanel.Dock="Top" Text="YARA rules, for files" FontWeight="SemiBold"/>
+            <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0"><Button x:Name="YaraRunBtn" Style="{StaticResource Primary}" Content="Scan files"/><Button x:Name="YaraRulesBtn" Content="Rules folder..."/><Button x:Name="YaraTargetBtn" Content="Scan folder..."/></WrapPanel>
+            <StackPanel><TextBlock x:Name="YaraRulesText" Margin="0,4,0,0" Foreground="{StaticResource Dim}"/><TextBlock x:Name="YaraFromText" Margin="0,4,0,0" Foreground="{StaticResource Dim}"/></StackPanel>
+          </DockPanel>
+        </Grid>
+        <DockPanel DockPanel.Dock="Top" Margin="0,12,0,8"><ComboBox x:Name="DetPick" Width="180" AutomationProperties.Name="Results to show"/><Button x:Name="DetStopBtn" DockPanel.Dock="Right" Content="Stop" Margin="8,0,0,0"/><TextBlock x:Name="DetStatus" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Dim}"/></DockPanel>
+        <Grid>
+          <TextBox x:Name="DetText" IsReadOnly="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Run details"/>
+          <DataGrid x:Name="DetGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" SelectionMode="Extended" HeadersVisibility="Column" EnableRowVirtualization="True" EnableColumnVirtualization="True" ClipboardCopyMode="IncludeHeader" MaxColumnWidth="520" AutomationProperties.Name="Rule matches"/>
+        </Grid>
+      </DockPanel>
+
+      <Grid x:Name="PageIndicators" Grid.Row="2">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <DockPanel>
+          <WrapPanel DockPanel.Dock="Bottom" Margin="0,8,0,0"><Button x:Name="IocCheckBtn" Style="{StaticResource Primary}" Content="Check"/><Button x:Name="IocLoadBtn" Content="Load list..."/></WrapPanel>
+          <TextBox x:Name="IocBox" AcceptsReturn="True" TextWrapping="NoWrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="13" AutomationProperties.Name="Indicators, one per line"/>
+        </DockPanel>
+        <DockPanel Grid.Column="2">
+          <ComboBox x:Name="IocPick" DockPanel.Dock="Top" AutomationProperties.Name="Indicator"/>
+          <TextBlock x:Name="IocCount" DockPanel.Dock="Top" Foreground="{StaticResource Dim}" Margin="0,8" MaxHeight="130"/>
+          <DataGrid x:Name="IocGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" SelectionMode="Extended" HeadersVisibility="Column" EnableRowVirtualization="True" EnableColumnVirtualization="True" ClipboardCopyMode="IncludeHeader" MaxColumnWidth="520" AutomationProperties.Name="Rows that match"/>
+        </DockPanel>
+      </Grid>
+
+      <DockPanel x:Name="PageCompare" Grid.Row="2">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+          <TextBlock Text="Compare with" VerticalAlignment="Center" Margin="0,0,8,0"/>
+          <Button x:Name="CompareSaveBtn" DockPanel.Dock="Right" Content="Save as CSV" Margin="8,0,0,0" IsEnabled="False"/>
+          <Button x:Name="CompareFolderBtn" DockPanel.Dock="Right" Content="Open other folder..." Margin="8,0,0,0"/>
+          <ComboBox x:Name="CompareBox" AutomationProperties.Name="Compare with"/>
+        </DockPanel>
+        <WrapPanel DockPanel.Dock="Top">
+          <ComboBox x:Name="CompareKind" Width="230" Margin="0,0,8,8" AutomationProperties.Name="Difference"/>
+          <ComboBox x:Name="CompareArtifact" Width="230" Margin="0,0,8,8" AutomationProperties.Name="Artifact"/>
+        </WrapPanel>
+        <TextBlock x:Name="CompareCount" DockPanel.Dock="Top" Foreground="{StaticResource Dim}" Margin="0,0,0,8"/>
+        <DataGrid x:Name="CompareGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" CanUserResizeRows="False" SelectionMode="Extended" HeadersVisibility="Column" EnableRowVirtualization="True" EnableColumnVirtualization="True" ClipboardCopyMode="IncludeHeader" MaxColumnWidth="520" AutomationProperties.Name="Differences"/>
+      </DockPanel>
+
+      <ScrollViewer x:Name="PageReport" Grid.Row="2" Grid.RowSpan="3" VerticalScrollBarVisibility="Auto" Focusable="False">
+        <Border Style="{StaticResource Card}"><StackPanel>
+          <UniformGrid Columns="2"><StackPanel Margin="0,0,12,12"><TextBlock Text="Report title" Margin="0,0,0,4"/><TextBox x:Name="ReportTitle" AutomationProperties.Name="Report title"/></StackPanel><StackPanel Margin="0,0,12,12"><TextBlock Text="Case number" Margin="0,0,0,4"/><TextBox x:Name="ReportCaseNumber" AutomationProperties.Name="Case number"/></StackPanel><StackPanel Margin="0,0,12,12"><TextBlock Text="Examiner" Margin="0,0,0,4"/><TextBox x:Name="ReportExaminer" AutomationProperties.Name="Examiner"/></StackPanel><StackPanel Margin="0,0,12,12"><TextBlock Text="Organisation" Margin="0,0,0,4"/><TextBox x:Name="ReportOrganisation" AutomationProperties.Name="Organisation"/></StackPanel></UniformGrid>
+          <TextBlock Text="Summary and conclusions" Margin="0,0,0,4"/>
+          <TextBox x:Name="ReportSummary" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="170" MaxHeight="320" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Summary and conclusions"/>
+          <TextBlock x:Name="ReportContents" Margin="0,14,0,12"/>
+          <WrapPanel><Button x:Name="CreateReportBtn" Style="{StaticResource Primary}" Content="Create report"/><Button x:Name="OpenReportBtn" Content="Open report" Visibility="Collapsed"/></WrapPanel>
+          <TextBlock x:Name="ReportStatus" Margin="0,12,0,0"/>
+        </StackPanel></Border>
+      </ScrollViewer>
+
+      <GridSplitter x:Name="DetailSplit" Grid.Row="3" HorizontalAlignment="Stretch" Background="{StaticResource Line}" Margin="0,3"/>
+      <DockPanel x:Name="DetailPane" Grid.Row="4">
+        <WrapPanel DockPanel.Dock="Top" Margin="0,4,0,8">
+          <Button x:Name="MarkBtn" Content="Bookmark" IsEnabled="False"/>
+          <Button x:Name="NearBtn" Content="Timeline: 5 minutes around" IsEnabled="False"/>
+          <Button x:Name="FindBtn" Content="Find everywhere" IsEnabled="False"/>
+          <Button x:Name="SourceBtn" Content="Open source row" Visibility="Collapsed"/>
+        </WrapPanel>
+        <DockPanel x:Name="NotePanel" DockPanel.Dock="Right" Width="320" Margin="10,0,0,0" Visibility="Collapsed">
+          <TextBlock DockPanel.Dock="Top" Text="Analyst note (saved automatically)" Foreground="{StaticResource Dim}" Margin="0,0,0,4"/>
+          <TextBox x:Name="NoteBox" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Analyst note"/>
+        </DockPanel>
+        <TextBox x:Name="Detail" IsReadOnly="True" TextWrapping="Wrap" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" FontFamily="Consolas, Courier New" FontSize="13" AutomationProperties.Name="Row details"/>
+      </DockPanel>
+    </Grid>
+  </Grid>
+</Window>
